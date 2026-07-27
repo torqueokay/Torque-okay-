@@ -1,0 +1,295 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okay Torque - Conveniência & Variedades</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#E53E3E',
+                            yellow: '#ECC94B',
+                            dark: '#1A202C',
+                            gray: '#2D3748',
+                            light: '#F7FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 glass-effect shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-r from-red-600 to-amber-500 text-white p-3 rounded-xl shadow-lg flex items-center justify-center">
+                        <i class="fa-solid fa-gauge-high text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-wider text-gray-900 block leading-none">OKAY <span class="text-red-600">TORQUE</span></span>
+                        <span class="text-xs text-gray-500 font-medium tracking-widest uppercase">Conveniência & Varejo</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-red-600 transition">Início</a>
+                    <a href="#categorias" class="hover:text-red-600 transition">Categorias</a>
+                    <a href="#produtos" class="hover:text-red-600 transition">Produtos</a>
+                    <a href="#diferenciais" class="hover:text-red-600 transition">Diferenciais</a>
+                </nav>
+
+                <!-- CTA Button / Cart Indicator -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartModal()" class="relative bg-gray-900 hover:bg-gray-800 text-white p-3 rounded-xl shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping text-amber-400 text-lg"></i>
+                        <span id="cart-count" class="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                    <a href="https://wa.me/5511964551433?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Okay%20Torque." target="_blank" 
+                       class="hidden sm:flex bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-2.5 rounded-full shadow-lg hover:shadow-xl transition duration-300 items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Peça pelo Whats</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-red-600 focus:outline-none ml-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-3">
+            <a href="#home" class="block text-gray-700 hover:text-red-600 font-medium">Início</a>
+            <a href="#categorias" class="block text-gray-700 hover:text-red-600 font-medium">Categorias</a>
+            <a href="#produtos" class="block text-gray-700 hover:text-red-600 font-medium">Produtos</a>
+            <a href="#diferenciais" class="block text-gray-700 hover:text-red-600 font-medium">Diferenciais</a>
+            <a href="https://wa.me/5511964551433?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Okay%20Torque." target="_blank" 
+               class="w-full bg-green-500 text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp"></i> Fazer Pedido Direct
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-gray-900 via-gray-800 to-black text-white py-16 lg:py-24 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#e53e3e_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div class="max-w-xl text-center lg:text-left">
+                <span class="bg-red-600/30 text-red-400 border border-red-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+                    Sua Loja de Conveniência Completa
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Tudo o que você precisa, no <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400">ritmo certo!</span>
+                </h1>
+                <p class="text-gray-300 text-lg mb-8">
+                    Bebidas estalando de geladas, snacks, produtos do dia a dia e itens automotivos. Preços justos e atendimento imediato.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#produtos" class="bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-center">
+                        Ver Catálogo de Preços
+                    </a>
+                    <a href="https://wa.me/5511964551433?text=Olá!%20Quero%20fazer%20um%20pedido." target="_blank" 
+                       class="border-2 border-gray-600 hover:border-green-500 text-white hover:text-green-400 font-bold px-8 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl text-green-500"></i> (11) 96455-1433
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visual Feature / Highlights Cards -->
+            <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+                <div class="bg-gray-800/80 border border-gray-700 p-6 rounded-2xl backdrop-blur text-center hover:border-red-500 transition">
+                    <div class="w-12 h-12 bg-red-600/20 text-red-500 rounded-xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-beer-mug-empty"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Cerveja Estalando</h3>
+                    <p class="text-xs text-gray-400">Manutenção rigorosa de temperatura subzero.</p>
+                </div>
+                <div class="bg-gray-800/80 border border-gray-700 p-6 rounded-2xl backdrop-blur text-center hover:border-amber-500 transition">
+                    <div class="w-12 h-12 bg-amber-600/20 text-amber-500 rounded-xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-tag"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Preço Transparente</h3>
+                    <p class="text-xs text-gray-400">Valores informados abertamente e sem pegadinhas.</p>
+                </div>
+                <div class="bg-gray-800/80 border border-gray-700 p-6 rounded-2xl backdrop-blur text-center hover:border-amber-500 transition">
+                    <div class="w-12 h-12 bg-yellow-600/20 text-yellow-500 rounded-xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Pedido Rápido</h3>
+                    <p class="text-xs text-gray-400">Monte seu pedido e envie direto no Whats.</p>
+                </div>
+                <div class="bg-gray-800/80 border border-gray-700 p-6 rounded-2xl backdrop-blur text-center hover:border-red-500 transition">
+                    <div class="w-12 h-12 bg-green-600/20 text-green-500 rounded-xl flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Variedade</h3>
+                    <p class="text-xs text-gray-400">Das marcas líderes aos itens de emergência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Categorias de Produtos</h2>
+                <p class="text-gray-600 mt-2">Clique para filtrar nossos produtos com preços atualizados</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Categoria 1 -->
+                <div onclick="filterCategory('bebidas')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-red-500 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-red-100 group-hover:bg-red-600 text-red-600 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-bottle-water"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-red-600 transition">Bebidas</h3>
+                </div>
+
+                <!-- Categoria 2 -->
+                <div onclick="filterCategory('snacks')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-amber-500 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-amber-100 group-hover:bg-amber-500 text-amber-600 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-amber-600 transition">Snacks</h3>
+                </div>
+
+                <!-- Categoria 3 -->
+                <div onclick="filterCategory('tabacaria')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-gray-700 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-gray-200 group-hover:bg-gray-800 text-gray-700 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-smoking"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-gray-900 transition">Tabacaria</h3>
+                </div>
+
+                <!-- Categoria 4 -->
+                <div onclick="filterCategory('confeitaria')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-pink-500 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-pink-100 group-hover:bg-pink-500 text-pink-600 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-candy-cane"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-pink-600 transition">Doces</h3>
+                </div>
+
+                <!-- Categoria 5 -->
+                <div onclick="filterCategory('automotivo')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-blue-500 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-blue-100 group-hover:bg-blue-600 text-blue-600 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">Automotivo</h3>
+                </div>
+
+                <!-- Categoria 6 -->
+                <div onclick="filterCategory('outros')" class="cursor-pointer bg-gray-50 border border-gray-200 hover:border-green-500 p-5 rounded-2xl text-center hover:shadow-lg transition group">
+                    <div class="w-14 h-14 bg-green-100 group-hover:bg-green-600 text-green-600 group-hover:text-white rounded-xl flex items-center justify-center mx-auto mb-3 transition text-2xl">
+                        <i class="fa-solid fa-border-all"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 group-hover:text-green-600 transition">Todos</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section with Real Prices -->
+    <section id="produtos" class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Tabela de Produtos & Preços</h2>
+                    <p class="text-gray-600">Adicione os itens ao carrinho e faça seu pedido direto pelo WhatsApp</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="Buscar produto..." 
+                           class="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Item 1 -->
+                <div class="product-card bg-white rounded-2xl shadow-md border border-gray-200 p-5 flex flex-col justify-between hover:shadow-xl transition" data-category="bebidas" data-name="cerveja heineken lata 350ml gelada">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-md uppercase">Bebidas</span>
+                            <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Gelada Subzero</span>
+                        </div>
+                        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-3 text-red-600 text-2xl">
+                            <i class="fa-solid fa-beer-mug-empty"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">Heineken Lata 350ml</h3>
+                        <p class="text-gray-500 text-xs mb-4">Cerveja Premium Pilsen trincando de gelada.</p>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-black text-gray-900 mb-3">R$ 6,50 <span class="text-xs text-gray-400 font-normal">/ un</span></div>
+                        <button onclick="addToCart('Heineken Lata 350ml', 6.50)" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="product-card bg-white rounded-2xl shadow-md border border-gray-200 p-5 flex flex-col justify-between hover:shadow-xl transition" data-category="bebidas" data-name="cerveja amstel lata 350ml gelada">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-md uppercase">Bebidas</span>
+                            <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Gelada</span>
+                        </div>
+                        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-3 text-red-600 text-2xl">
+                            <i class="fa-solid fa-beer-mug-empty"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">Amstel Lager 350ml</h3>
+                        <p class="text-gray-500 text-xs mb-4">Cerveja Puro Malte Pilsen gelada.</p>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-black text-gray-900 mb-3">R$ 4,50 <span class="text-xs text-gray-400 font-normal">/ un</span></div>
+                        <button onclick="addToCart('Amstel Lager 350ml', 4.50)" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="product-card bg-white rounded-2xl shadow-md border border-gray-200 p-5 flex flex-col justify-between hover:shadow-xl transition" data-category="bebidas" data-name="coca cola lata 350ml refrigerante">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-md uppercase">Bebidas</span>
+                        </div>
+                        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-3 text-red-600 text-2xl">
+                            <i class="fa-solid fa-bottle-water"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">Coca-Cola Lata 350ml</h3>
+                        <p class="text-gray-500 text-xs mb-4">Tradicional ou Sem Açúcar gelada.</p>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-black text-gray-900 mb-3">R$ 5,00 <span class="text-xs text-gray-400 font-normal">/ un</span></div>
+                        <button onclick="addToCart('Coca-Cola Lata 350ml', 5.00)" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition flex i
